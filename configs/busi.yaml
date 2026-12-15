@@ -1,0 +1,33 @@
+# Real run: BUSI breast ultrasound (Al-Dhabyani et al., 2020), 780 PNG images + lesion masks.
+# Download "Dataset_BUSI_with_GT" (Kaggle: aryashah2k/breast-ultrasound-images-dataset) and point
+# source.path at the folder that contains benign/, malignant/ and normal/.
+dataset: busi
+source:
+  type: busi
+  path: data
+labels:
+  benign: benign
+  malignant: malignant
+  normal: normal
+checks:
+  min_size: 64
+  expected_channels: 1
+  allow_rgb_as_gray: true      # BUSI PNGs are RGB containers; coloured marks are flagged separately
+  min_std: 2.0
+  max_saturated_fraction: 0.95
+  min_fov_fraction: 0.10
+  near_dup_hamming: 4
+  near_dup_conflict_action: quarantine   # drop near-identical images that carry different labels
+  max_reject_pct: 5.0
+  outlier_z: 5.0
+preprocess:
+  crop_borders: true
+  border_threshold: 8
+masks:
+  empty_labels: [normal]       # normal cases must have an empty lesion mask
+splits:
+  strategy: regroup
+  ratios: {train: 0.7, val: 0.1, test: 0.2}
+  seed: 42
+output:
+  dir: data/busi

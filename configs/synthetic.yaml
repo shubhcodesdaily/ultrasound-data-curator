@@ -1,0 +1,22 @@
+# Offline demo/test run on generated ultrasound-style images with injected defects.
+# Create the input first:  usdata synth --out demo_input
+dataset: synthetic_us
+source:
+  type: folder
+  path: demo_input
+labels:
+  malignant: malignant
+  benign: benign
+checks:
+  min_size: 16
+  expected_channels: 1
+  min_std: 2.0
+  max_saturated_fraction: 0.95
+  near_dup_hamming: 4
+  max_reject_pct: 20.0
+splits:
+  strategy: regroup
+  ratios: {train: 0.7, val: 0.1, test: 0.2}
+  seed: 42
+output:
+  dir: demo_output

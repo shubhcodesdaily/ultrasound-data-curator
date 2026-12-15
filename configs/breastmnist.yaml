@@ -1,0 +1,25 @@
+# Real run: BreastMNIST (breast ultrasound, 2-class), https://medmnist.com
+# Download breastmnist_224.npz (or `pip install medmnist` and let it fetch to ~/.medmnist),
+# then point source.path at the file.
+dataset: breastmnist
+source:
+  type: npz_mnist
+  path: ~/.medmnist/breastmnist_224.npz
+  # Published MD5 for the 224px file (MedMNIST v2). Leave empty to skip the check.
+  expected_md5: b56378a6eefa9fed602bb16d192d4c8b
+labels:
+  0: malignant
+  1: normal_or_benign
+checks:
+  min_size: 16
+  expected_channels: 1
+  min_std: 2.0
+  max_saturated_fraction: 0.95
+  near_dup_hamming: 4
+  max_reject_pct: 5.0
+splits:
+  strategy: regroup   # regroup: re-split by duplicate cluster; preserve: keep source splits
+  ratios: {train: 0.7, val: 0.1, test: 0.2}
+  seed: 42
+output:
+  dir: data/breastmnist

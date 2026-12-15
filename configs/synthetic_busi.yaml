@@ -1,0 +1,24 @@
+# Offline demo of the ultrasound QC rules on a BUSI-shaped synthetic folder.
+# Create the input first:  usdata synth --kind busi --out demo_busi
+dataset: synthetic_busi
+source:
+  type: busi
+  path: demo_busi
+labels: {benign: benign, malignant: malignant, normal: normal}
+checks:
+  min_size: 16
+  expected_channels: 1
+  allow_rgb_as_gray: true
+  min_std: 2.0
+  max_saturated_fraction: 0.95
+  min_fov_fraction: 0.10
+  near_dup_hamming: 4
+  max_reject_pct: 20.0
+preprocess: {crop_borders: true, border_threshold: 8}
+masks: {empty_labels: [normal]}
+splits:
+  strategy: regroup
+  ratios: {train: 0.7, val: 0.1, test: 0.2}
+  seed: 42
+output:
+  dir: demo_busi_output
